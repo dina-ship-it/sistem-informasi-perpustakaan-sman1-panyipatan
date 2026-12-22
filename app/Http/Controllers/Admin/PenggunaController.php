@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\DendaPembayaran;
+use App\Models\Peminjaman;
 use App\Models\User;
 use App\Services\UserStatsService;
 use Illuminate\Http\JsonResponse;
@@ -161,6 +163,14 @@ class PenggunaController extends Controller
             return redirect()
                 ->route('admin.users')
                 ->with('error', 'Anda tidak dapat menghapus akun yang sedang dipakai.');
+        }
+
+        // Riwayat peminjaman & denda dijaga foreign key (arsip): akun tidak boleh dihapus
+        if (Peminjaman::where('user_id', $user->id)->exists()
+            || DendaPembayaran::where('user_id', $user->id)->exists()) {
+            return redirect()
+                ->route('admin.users')
+                ->with('error', 'Akun ini punya riwayat peminjaman atau denda sehingga tidak bisa dihapus. Nonaktifkan lewat Edit.');
         }
 
         $name = $user->name;

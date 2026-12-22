@@ -11,6 +11,11 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        $this->call(UserSeeder::class);
+        $this->call([
+            UserSeeder::class,
+            BukuSeeder::class,        // seeder kategori (jika terpisah) harus sebelum ini
+            PeminjamanSeeder::class,  // setelah User & Buku
+            DendaSeeder::class,       // setelah Buku (denda mengambil data buku)
+        ]);
     }
 }

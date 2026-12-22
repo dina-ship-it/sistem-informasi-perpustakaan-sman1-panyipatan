@@ -31,7 +31,7 @@ class DendaPembayaran extends Model
     ];
 
     protected $fillable = [
-        'kode_denda', 'user_id', 'buku_id', 'tanggal_jatuh_tempo', 'hari_telat',
+        'kode_denda', 'user_id', 'buku_id', 'peminjaman_id', 'tanggal_jatuh_tempo', 'hari_telat',
         'tarif_per_hari', 'nominal', 'status', 'metode_pembayaran', 'midtrans_order_id',
         'snap_token', 'catatan_bukti', 'alasan_batal', 'paid_at',
     ];
@@ -57,6 +57,11 @@ class DendaPembayaran extends Model
     public function buku(): BelongsTo
     {
         return $this->belongsTo(Buku::class);
+    }
+
+    public function peminjaman(): BelongsTo
+    {
+        return $this->belongsTo(Peminjaman::class);
     }
 
     /* ---------- Helper ---------- */

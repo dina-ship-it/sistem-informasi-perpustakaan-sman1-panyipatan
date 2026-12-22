@@ -17,13 +17,13 @@ class AdminNotifications
      */
     private const SOURCES = [
         'fines' => [
-            'table'         => 'denda',
+            'table'         => 'denda_pembayaran',
             'status_column' => 'status',
-            'status_values' => ['pending', 'belum_lunas', 'menunggu'],
+            'status_values' => ['belum_bayar', 'pending'],
             'route'         => 'admin.fines',
             'title'         => 'Denda menunggu pembayaran',
             'tone'          => 'amber',
-            'amount_column' => 'jumlah',
+            'amount_column' => 'nominal',
             'detail_column' => null,
         ],
         'whatsapp' => [
@@ -56,7 +56,7 @@ class AdminNotifications
         $count = 0;
         $items = collect();
 
-        /* ---- Ringkasan: denda pending & log WhatsApp gagal ---- */
+        /* ---- Ringkasan: denda belum lunas & log WhatsApp gagal ---- */
         foreach (self::SOURCES as $type => $source) {
             try {
                 $table = $source['table'];

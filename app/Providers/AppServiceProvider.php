@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\View\Composers\AdminNotificationComposer;
+use App\View\Composers\SiswaLayoutComposer;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,5 +23,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('partials.admin-notifications', AdminNotificationComposer::class);
+
+        // Data bersama untuk layout portal siswa: profil, notifikasi, dan link
+        View::composer('layouts.siswa', SiswaLayoutComposer::class);
     }
 }
